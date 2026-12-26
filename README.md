@@ -50,11 +50,14 @@ helmet-detection/
 |   |-- train_cnn.py      train the CNN from scratch           -> models/cnn/
 |   |-- compare.py        CNN vs YOLO on the same boxes        -> results/comparison*.{json,png}
 |   |-- predict.py        run a trained YOLO on an image / video
-|   `-- webcam.py         live webcam detection
+|   |-- pipelines.py      the two pipelines (YOLO / person detector + CNN) used by the live demos
+|   |-- webcam.py         live webcam: YOLO and CNN side by side
+|   `-- video_live.py     play a video file live, same side-by-side view
 |-- models/   yolo11n/  yolo11s/  cnn/        weights (best.pt, cnn_helmet.keras), curves, confusion matrices
 |-- notebooks/
 |   |-- 01_yolo_detection.ipynb   YOLO: data, training, evaluation, predictions
 |   |-- 02_cnn_scratch.ipynb      CNN from scratch + comparison with YOLO
+|   |-- 03_cnn_vs_yolo_image_video_test.ipynb   picture + video test of both pipelines
 |   `-- report.ipynb              short report notebook
 |-- results/                                  figures, logs, comparison.json
 `-- requirements.txt
@@ -98,10 +101,20 @@ python src/compare.py
 # 6. use the detector on your own image / video
 python src/predict.py models/yolo11s/weights/best.pt path/to/image.jpg
 
-# 7. live webcam (q = quit, s = save a snapshot to results/webcam/)
-python src/webcam.py models/yolo11s/weights/best.pt 0
-#    last argument = camera index; if the window is black try 1 (some PCs have a virtual camera at 0 or 1)
+# 7. live webcam: YOLO (left) and person detector + CNN (right)
+#    q = quit, c = side by side / YOLO only, s = save a snapshot to results/webcam/
+python src/webcam.py
+#    optional arguments: weights and camera index, e.g.  python src/webcam.py models/yolo11s/weights/best.pt 1
+#    if the window is black try camera 1 (some PCs have a virtual camera at 0 or 1)
+
+# 8. play a video file live, same view (q quit, space pause, c compare, s snapshot, r restart)
+python src/video_live.py path/to/video.mp4
 ```
+
+**Picture and video test:** `notebooks/03_cnn_vs_yolo_image_video_test.ipynb` compares YOLO with the CNN on full pictures and on a
+video (results in `results/video_test/`). The CNN cannot find heads, so it is used after a generic COCO person detector.
+To test your own media, put pictures in `data/test_media/images/` and a video in `data/test_media/videos/` (these folders are
+not uploaded to GitHub); without a video the notebook builds a demo clip from validation pictures.
 
 `train.py` uses `batch=8, workers=1`: with 2048-px images, larger settings ran out of memory on a 32 GB RAM machine (Windows).
 Open `notebooks/report.ipynb` with the Python kernel where these packages are installed.
@@ -114,3 +127,14 @@ under-represented (634 vs 1282 `helmet` training boxes), which explains its lowe
 
 Future work: add real-world data (SHEL5K, Hardhat10K, Roboflow Universe), a held-out test set, a larger YOLO model,
 and threshold tuning to raise `no_helmet` recall.
+
+## Test videos and credits
+
+The video test (`notebooks/03_cnn_vs_yolo_image_video_test.ipynb`, `results/video_test/`, `results/presnation/`) uses a real
+construction video from Wikimedia Commons. The videos themselves are not stored in this repository, only result images
+that contain frames of them.
+
+- "Prefabricated house construction" (Wikimedia Commons), CC BY-SA 3.0: <https://commons.wikimedia.org/wiki/File:Prefabricated_house_construction.ogv>
+- "Démontage d'échafaudage" (Wikimedia Commons), CC BY-SA 3.0, used with `src/video_live.py`: <https://commons.wikimedia.org/wiki/File:D%C3%A9montage_d%27%C3%A9chafaudage.ogv>
+
+The result images that contain frames of these videos are shared under the same licence, CC BY-SA 3.0.

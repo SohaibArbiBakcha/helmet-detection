@@ -26,3 +26,8 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .vscode/
+
+# your own test pictures / videos and the generated test video
+data/test_media/
+results/video_test/*.mp4
+results/video_test/live_snap_*.jpg

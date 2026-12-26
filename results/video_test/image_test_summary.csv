@@ -1,0 +1,10 @@
+,A  YOLO,B  CNN
+heads in the labels,352.0,352.0
+correct,263.0,180.0
+wrong class,6.0,15.0
+missed,83.0,157.0
+false alarms,19.0,93.0
+recall (correct / all),0.7472,0.5114
+precision (correct / predicted),0.9132,0.625
+class accuracy on found heads,0.9777,0.9231
+ms per picture,18.5747,39.2342

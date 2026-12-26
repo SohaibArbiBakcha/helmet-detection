@@ -1,0 +1,8 @@
+{
+ "frames": 1345,
+ "FPS  A YOLO": 36.8,
+ "FPS  B CNN": 17.2,
+ "flicker A (mean change of the no_helmet count between frames)": 0.269,
+ "flicker B": 0.741,
+ "frames where A and B agree on the alert (any no_helmet)": 0.454
+}
